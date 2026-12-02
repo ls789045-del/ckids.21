@@ -1,0 +1,530 @@
+:root {
+    --rosa: #f65b9b;
+    --azul: #12b9c5;
+    --amarelo: #ffd65c;
+    --lilas: #b99bea;
+    --texto: #343044;
+    --fundo: #fff9fc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.25s;
+}
+
+button:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+}
+
+.topo {
+    background: var(--azul);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+header {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 25px 6%;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.logo span:nth-child(1) { color: #f65b9b; }
+.logo span:nth-child(2) { color: #12b9c5; }
+.logo span:nth-child(3) { color: #e8ae22; }
+.logo span:nth-child(4) { color: #a78bfa; }
+.logo span:nth-child(5) { color: #f65b9b; }
+.logo strong { color: #12b9c5; }
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #777;
+    text-align: center;
+}
+
+.busca {
+    display: flex;
+    align-items: center;
+    background: #f7f7fa;
+    border: 1px solid #e8e8ee;
+    border-radius: 30px;
+    padding: 14px 20px;
+    width: 420px;
+    max-width: 100%;
+}
+
+.busca input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+}
+
+.acoes {
+    display: flex;
+    gap: 18px;
+}
+
+.acoes button {
+    background: transparent;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+nav {
+    background: var(--rosa);
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    padding: 16px;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.banner {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 55px 7%;
+    background:
+        radial-gradient(circle at 10% 15%, #fff5b9 0 7%, transparent 7.2%),
+        radial-gradient(circle at 90% 85%, #f8c8e2 0 10%, transparent 10.2%),
+        linear-gradient(120deg, #fff0ac, #ffe1ed, #e0d5ff);
+    overflow: hidden;
+    gap: 35px;
+}
+
+.banner-texto {
+    flex: 1;
+}
+
+.etiqueta {
+    background: white;
+    color: var(--rosa);
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.banner h1 {
+    font-size: clamp(32px, 4.5vw, 65px);
+    line-height: 1.1;
+    margin: 25px 0;
+    color: #743f91;
+}
+
+.banner p {
+    font-size: 18px;
+    max-width: 440px;
+    line-height: 1.6;
+}
+
+.banner button {
+    background: var(--rosa);
+    color: white;
+    border-radius: 30px;
+    padding: 17px 25px;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.banner-fotos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 15px;
+}
+
+.banner-fotos img {
+    width: 46%;
+    max-width: 250px;
+    height: 310px;
+    object-fit: contain;
+    background: white;
+    border: 7px solid white;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px #00000015;
+}
+
+.banner-fotos img:first-child {
+    transform: rotate(-5deg);
+}
+
+.banner-fotos img:last-child {
+    transform: rotate(5deg);
+}
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: white;
+    padding: 25px 5%;
+    gap: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.categorias {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    max-width: 1450px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.categorias article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px;
+    border-radius: 25px;
+    min-height: 270px;
+    overflow: hidden;
+}
+
+.feminino {
+    background: #ffd9eb;
+    color: #b72b70;
+}
+
+.masculino {
+    background: #c8f0f5;
+    color: #087d96;
+}
+
+.categorias h2 {
+    font-size: clamp(25px, 3vw, 40px);
+    margin: 12px 0;
+}
+
+.categorias small {
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.categorias img {
+    width: 43%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 18px;
+    background: white;
+}
+
+.categorias button {
+    background: white;
+    color: inherit;
+    padding: 12px 18px;
+    border-radius: 25px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#catalogo {
+    max-width: 1450px;
+    margin: auto;
+    padding: 30px 5% 70px;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.titulo small {
+    color: var(--rosa);
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.titulo h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.titulo p {
+    color: #777;
+}
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filtros button {
+    background: white;
+    border: 1px solid #eadde5;
+    color: var(--texto);
+    padding: 12px 23px;
+    border-radius: 25px;
+}
+
+.filtros .ativo {
+    background: var(--azul);
+    color: white;
+    border-color: var(--azul);
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.produto {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #f0e6ed;
+    box-shadow: 0 5px 18px #00000006;
+    transition: 0.3s;
+}
+
+.produto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #00000012;
+}
+
+.foto-produto {
+    position: relative;
+    background: #f8f7f9;
+}
+
+.foto-produto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+}
+
+.selo {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--rosa);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.informacoes {
+    padding: 18px;
+}
+
+.informacoes h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.informacoes p {
+    font-size: 13px;
+    color: #777;
+    margin: 7px 0;
+}
+
+.preco {
+    color: var(--rosa);
+    font-size: 19px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.informacoes button {
+    background: var(--azul);
+    color: white;
+    width: 100%;
+    border-radius: 25px;
+    padding: 12px;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+footer {
+    background: #d9f5f7;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    color: #0896a6;
+    font-size: 30px;
+}
+
+footer p, footer a {
+    display: block;
+    margin-top: 15px;
+    color: #45616a;
+}
+
+dialog {
+    position: fixed;
+    margin: auto;
+    border: none;
+    border-radius: 20px;
+    padding: 30px;
+    width: min(550px, 94vw);
+    max-height: 85vh;
+    overflow: auto;
+    color: var(--texto);
+}
+
+dialog::backdrop {
+    background: #00000070;
+}
+
+dialog h2 {
+    margin: 15px 0 25px;
+}
+
+.fechar {
+    float: right;
+    background: #fce5ee;
+    padding: 10px 14px;
+    border-radius: 50%;
+}
+
+dialog form {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+dialog input, dialog select, dialog textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+dialog button:not(.fechar) {
+    background: var(--azul);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+.linha-admin, .item-sacola {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+#mensagem {
+    margin-top: 15px;
+    color: #ae2862;
+}
+
+@media (max-width: 1000px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .produtos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        gap: 15px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav button {
+        font-size: 13px;
+    }
+
+    .banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 35px 6%;
+    }
+
+    .banner-fotos img {
+        height: 220px;
+    }
+
+    .beneficios {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .categorias {
+        grid-template-columns: 1fr;
+    }
+
+    .categorias article {
+        padding: 20px;
+    }
+
+    .produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .informacoes {
+        padding: 12px;
+    }
+
+    .titulo h2 {
+        font-size: 28px;
+    }
+
+    img {
+    max-width: 100%;
+    object-fit: contain;
+}
+}
