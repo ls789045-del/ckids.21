@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CKIDS21 | Moda Infantil</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="topo">
+        Moda infantil no atacado e varejo ♡
+    </div>
+
+    <header>
+        <a class="logo" href="#">
+            <span>c</span><span>k</span><span>i</span><span>d</span><span>s</span><strong>21</strong>
+            <small>MODA INFANTIL</small>
+        </a>
+
+        <div class="busca">
+            <input type="search" id="pesquisa"
+                placeholder="O que você está procurando?">
+            <span>🔍</span>
+        </div>
+
+        <div class="acoes">
+            <button onclick="abrirPainel()">👤 Administração</button>
+            <button onclick="abrirCarrinho()">
+                🛍️ Sacola (<span id="contador">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <nav>
+        <button onclick="filtrar('feminino')">Feminino</button>
+        <button onclick="filtrar('masculino')">Masculino</button>
+        <button onclick="filtrar('todos')">Todos os conjuntos</button>
+    </nav>
+
+    <main>
+        <section class="banner">
+            <div class="banner-texto">
+                <span class="etiqueta">NOVA COLEÇÃO</span>
+                <h1>Pequenos looks,<br>grandes aventuras!</h1>
+                <p>Conforto, diversão e estilo para todos os momentos da infância.</p>
+                <button onclick="filtrar('todos')">
+                    Conheça nossa coleção →
+                </button>
+            </div>
+
+            <div class="banner-fotos">
+                
+                <img
+  src="https://zihpzbdfremxrhdkdjrn.supabase.co/storage/v1/object/public/imagens/BELLA%20HELLO%20ROSA.jpeg"
+  alt="Conjunto feminino"
+>
+                
+                <img
+  src="https://zihpzbdfremxrhdkdjrn.supabase.co/storage/v1/object/public/imagens/BRENO%20AZUL.jpeg"
+  alt="Conjunto masculino"
+>
+            </div>
+        </section>
+
+        <section class="beneficios">
+            <div>🛍️ Atacado e varejo</div>
+            <div>💖 Moda infantil</div>
+            <div>✨ Looks encantadores</div>
+            <div>📦 Consulte nossas entregas</div>
+        </section>
+
+        <section class="categorias">
+            <article class="feminino">
+                <div>
+                    <small>COLEÇÃO</small>
+                    <h2>Feminino</h2>
+                    <p>Looks cheios de encanto!</p>
+                    <button onclick="filtrar('feminino')">Ver coleção →</button>
+                </div>
+                
+               
+>
+                <div>
+                    <small>COLEÇÃO</small>
+                    <h2>Masculino</h2>
+                    <p>Estilo para cada aventura!</p>
+                    <button onclick="filtrar('masculino')">Ver coleção →</button>
+                </div>
+                
+        </section>
+
+        <section id="catalogo">
+            <div class="titulo">
+                <small>ESCOLHA SEU LOOK FAVORITO</small>
+                <h2 id="titulo-catalogo">Todos os conjuntos</h2>
+                <p>Conheça nossa coleção infantil.</p>
+            </div>
+
+            <div class="filtros">
+                <button data-categoria="todos" class="ativo"
+                    onclick="filtrar('todos')">Todos os conjuntos</button>
+                <button data-categoria="feminino"
+                    onclick="filtrar('feminino')">Feminino</button>
+                <button data-categoria="masculino"
+                    onclick="filtrar('masculino')">Masculino</button>
+            </div>
+
+            <div id="produtos" class="produtos"></div>
+        </section>
+    </main>
+
+    <dialog id="painel">
+        <button class="fechar" onclick="painel.close()">✕</button>
+        <h2>Painel administrativo</h2>
+
+        <form id="login">
+            <input type="email" id="email" placeholder="E-mail" required>
+            <input type="password" id="senha" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+
+        <div id="area-admin" hidden>
+            <button onclick="sair()">Sair da administração</button>
+
+            <form id="form-produto">
+                <input type="hidden" id="produto-id">
+
+                <label>Nome do conjunto</label>
+                <input id="nome" required>
+
+                <label>Descrição</label>
+                <textarea id="descricao"></textarea>
+
+                <label>Categoria</label>
+                <select id="categoria">
+                    <option value="feminino">Feminino</option>
+                    <option value="masculino">Masculino</option>
+                </select>
+
+                <label>Tamanhos</label>
+                <input id="tamanhos" placeholder="Ex.: 2, 4, 6 anos">
+
+                <label>Preço no atacado</label>
+                <input id="atacado" type="number" min="0" step="0.01">
+
+                <label>Preço no varejo</label>
+                <input id="varejo" type="number" min="0" step="0.01">
+
+                <label>Endereço da imagem</label>
+                <input id="imagem" placeholder="imagens/produto-01.webp" required>
+
+                <button type="submit">Salvar produto</button>
+                <button type="button" onclick="limparFormulario()">Cancelar edição</button>
+            </form>
+
+            <div id="lista-admin"></div>
+        </div>
+
+        <p id="mensagem"></p>
+    </dialog>
+
+    <dialog id="carrinho">
+        <button class="fechar" onclick="carrinho.close()">✕</button>
+        <h2>Minha sacola 🛍️</h2>
+        <div id="itens-carrinho"></div>
+        <h3 id="total"></h3>
+        <button onclick="finalizarPedido()">Enviar pedido pelo WhatsApp</button>
+    </dialog>
+
+    <footer>
+        <h2>CKIDS21</h2>
+        <p>Moda infantil feita para encantar.</p>
+        <a href="https://www.instagram.com/ckids21/" target="_blank" rel="noopener">
+            Instagram @ckids21
+        </a>
+        <p>© CKIDS21 — Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
